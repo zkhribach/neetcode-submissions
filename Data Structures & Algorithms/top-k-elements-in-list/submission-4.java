@@ -1,0 +1,22 @@
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> encounters = new HashMap<>();
+        int[] arr = new int[k];
+        
+        for (int num : nums) {
+            encounters.merge(num,1,Integer::sum);
+        }
+        List<Integer> mykeys = new ArrayList<>(encounters.keySet());
+        List<Integer> myvalues = new ArrayList<>(encounters.values());
+        for (int j = 0; j < k; j++){
+            int indexs = myvalues.indexOf(Collections.max(encounters.values()));
+            arr[j] = mykeys.get(indexs);
+            encounters.remove(mykeys.get(indexs));
+            mykeys.remove(indexs);
+            myvalues.remove(indexs);
+        }
+        return arr;
+        
+    }
+
+}
